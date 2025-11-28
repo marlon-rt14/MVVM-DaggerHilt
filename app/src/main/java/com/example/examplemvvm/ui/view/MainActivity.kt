@@ -1,4 +1,4 @@
-package com.example.examplemvvm.view
+package com.example.examplemvvm.ui.view
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -6,10 +6,11 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import com.example.examplemvvm.R
 import com.example.examplemvvm.databinding.ActivityMainBinding
-import com.example.examplemvvm.viewmodel.QuoteViewModel
+import com.example.examplemvvm.ui.viewmodel.QuoteViewModel
 
 class MainActivity : AppCompatActivity() {
 
@@ -29,10 +30,17 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        quoteViewModel.onCreate()
+
         quoteViewModel.quoteModel.observe(this, Observer {
             currentQuote ->
             binding.tvQuote.text = currentQuote.quote
             binding.tvAuthor.text = currentQuote.author
+        })
+
+        quoteViewModel.isLoading.observe(this, Observer {
+            isLoading ->
+            binding.progress.isVisible = isLoading
         })
 
         binding.viewContainer.setOnClickListener { quoteViewModel.randomQuote() }

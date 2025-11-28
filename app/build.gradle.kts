@@ -49,6 +49,11 @@ dependencies {
     implementation(libs.fragment)
     // Activity
     implementation(libs.activity)
+    // Retrofit
+    implementation(libs.retrofit)
+    implementation(libs.converter.gson)
+    // Coroutines
+    implementation(libs.coroutines.android)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
