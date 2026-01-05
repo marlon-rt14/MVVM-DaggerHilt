@@ -1,6 +1,4 @@
 package com.example.examplemvvm.data.network
-
-import com.example.examplemvvm.core.RetrofitHelper
 import com.example.examplemvvm.data.model.QuoteModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
