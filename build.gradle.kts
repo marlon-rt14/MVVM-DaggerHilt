@@ -4,4 +4,5 @@ plugins {
     alias(libs.plugins.kotlin.android) apply false
     alias(libs.plugins.kotlin.kapt) apply false   // 👈 aquí es obligatorio
     alias(libs.plugins.hilt.android) apply false // opcional, pero recomendable
+    alias(libs.plugins.ksp) apply false
 }
